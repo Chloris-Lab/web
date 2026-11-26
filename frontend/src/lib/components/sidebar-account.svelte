@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Check, ChevronUp, Sun, Moon, Monitor } from '@lucide/svelte';
+	import logo from '#lib/assets/chloris.png';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
 	import { settings, setThemeMode, type ThemeMode } from '#lib/stores/settings.svelte';
 
@@ -17,10 +18,12 @@
 				{...props}
 				class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-surface-2"
 			>
-				<span
-					class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-[13px] font-bold text-white"
-					aria-hidden="true">M</span
-				>
+				<img
+					src={logo}
+					alt=""
+					class="h-8 w-8 shrink-0 rounded-lg bg-black object-cover"
+					aria-hidden="true"
+				/>
 				<span class="min-w-0 flex-1">
 					<span class="block truncate text-[13px] font-medium text-ink">Petal</span>
 					<span class="block truncate text-[11px] text-ink-faint">Local workspace</span>

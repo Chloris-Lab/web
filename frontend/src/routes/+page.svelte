@@ -1,4 +1,5 @@
 <script lang="ts">
+	import logo from '#lib/assets/chloris.png';
 	import MessagesView from '#lib/components/MessagesView.svelte';
 	import PromptBar from '#lib/components/PromptBar.svelte';
 	import Prism from '#lib/components/Prism.svelte';
@@ -72,12 +73,12 @@
 		</div>
 		<div class="relative z-10 flex h-full flex-col justify-center px-4 pb-6">
 			<div class="mb-6 flex items-center justify-center gap-4">
-				<span
-					class="flex h-13 w-13 items-center justify-center rounded-2xl bg-accent shadow-sm"
+				<img
+					src={logo}
+					alt=""
+					class="h-13 w-13 rounded-2xl bg-black object-cover shadow-sm"
 					aria-hidden="true"
-				>
-					<span class="h-6 w-6 rounded-full bg-gradient-to-br from-white/80 to-white/30"></span>
-				</span>
+				/>
 				<h1 class="text-3xl font-semibold tracking-tight text-ink">Petal</h1>
 			</div>
 			<PromptBar

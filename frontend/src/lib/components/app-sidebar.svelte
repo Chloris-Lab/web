@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Plus, X } from '@lucide/svelte';
+	import logo from '#lib/assets/chloris.png';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import ConversationList from '#lib/components/ConversationList.svelte';
 	import StatusBar from '#lib/components/StatusBar.svelte';
@@ -21,10 +22,12 @@
 <Sidebar.Root collapsible="offcanvas">
 	<Sidebar.Header class="gap-2 px-3 pt-2 pb-3">
 		<div class="flex h-8 items-center gap-2 pl-10">
-			<span
-				class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-[12px] font-bold text-white shadow-sm"
-				aria-hidden="true">M</span
-			>
+			<img
+				src={logo}
+				alt=""
+				class="h-7 w-7 rounded-lg bg-black object-cover shadow-sm"
+				aria-hidden="true"
+			/>
 			<span class="text-[14px] font-semibold tracking-tight text-ink">Petal Web</span>
 			<button
 				type="button"
