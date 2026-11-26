@@ -1,4 +1,6 @@
 <script lang="ts">
+	import '@fontsource-variable/fraunces';
+	import '@fontsource-variable/inter';
 	import './layout.css';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import AppSidebar from '#lib/components/app-sidebar.svelte';

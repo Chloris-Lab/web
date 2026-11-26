@@ -25,7 +25,7 @@
 					aria-hidden="true"
 				/>
 				<span class="min-w-0 flex-1">
-					<span class="block truncate text-[13px] font-medium text-ink">Petal</span>
+					<span class="block truncate font-display text-[13px] font-medium text-ink">Petal</span>
 					<span class="block truncate text-[11px] text-ink-faint">Local workspace</span>
 				</span>
 				<ChevronUp size={14} class="shrink-0 text-ink-faint" aria-hidden="true" />

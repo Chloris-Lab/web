@@ -79,7 +79,7 @@
 					class="h-13 w-13 rounded-2xl bg-black object-cover shadow-sm"
 					aria-hidden="true"
 				/>
-				<h1 class="text-3xl font-semibold tracking-tight text-ink">Petal</h1>
+				<h1 class="font-display text-3xl font-semibold tracking-tight text-ink">Petal</h1>
 			</div>
 			<PromptBar
 				placeholder="Ask anything…"

@@ -28,7 +28,7 @@
 				class="h-7 w-7 rounded-lg bg-black object-cover shadow-sm"
 				aria-hidden="true"
 			/>
-			<span class="text-[14px] font-semibold tracking-tight text-ink">Petal Web</span>
+			<span class="font-display text-[14px] font-semibold tracking-tight text-ink">Petal Web</span>
 			<button
 				type="button"
 				class="ml-auto rounded-md p-1.5 text-ink-soft hover:bg-surface-2 md:hidden"
