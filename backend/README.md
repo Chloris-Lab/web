@@ -1,20 +1,20 @@
 # backend
 
-API Go du chat (bibliothèque standard, streaming SSE).
+Go API for chat (standard library, SSE streaming).
 
 ```sh
-go run .                 # écoute sur PORT (défaut 8080), fournisseurs non configurés
-INFERENCE_PROVIDER=fake go run .   # mode test : stream simulé token par token
+go run .                 # listens on PORT (default 8080), no providers configured
+INFERENCE_PROVIDER=fake go run .   # test mode: simulated token-by-token stream
 go test ./... && go vet ./...
 go build -o backend .
 ```
 
-Structure :
+Structure:
 
-- `internal/config` — configuration par variables d'environnement ;
-- `internal/httpapi` — routes `/api/health`, `/api/models`, `/api/chat` + écriture SSE ;
-- `internal/inference` — interface `Provider` + `Unconfigured` (erreur explicite) + `Fake` (mode test) ;
-- `internal/models` — registre des trois Mini-LLM ;
-- `internal/middleware` — CORS, rate limiter mémoire, recovery de panique.
+- `internal/config` — environment-variable configuration;
+- `internal/httpapi` — `/api/health`, `/api/models`, `/api/chat` routes + SSE writing;
+- `internal/inference` — `Provider` interface + `Unconfigured` (explicit error) + `Fake` (test mode);
+- `internal/models` — registry of the Petal 1 150M model;
+- `internal/middleware` — CORS, in-memory rate limiter, panic recovery.
 
-Voir le README racine pour les variables d'environnement, le contrat SSE et l'état réel de l'intégration RunPod.
+See the root README for environment variables, the SSE contract and the actual state of the RunPod integration.

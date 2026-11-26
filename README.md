@@ -1,29 +1,29 @@
-# Mini Web
+# Petal Web
 
-Interface web pour discuter avec les modèles Mini-LLM (`GautierP/MiniLLM-40M`, `MiniLLM-70M`, `MiniLLM-150M`). Nom provisoire.
+Web interface for chatting with Petal 1 (`petal-1-150M`).
 
-Deux projets indépendants dans un seul dépôt git :
+Two independent projects in a single git repository:
 
-- `frontend/` — application SvelteKit (TypeScript, Tailwind 4, Bun), cible de déploiement Cloudflare Workers ;
-- `backend/` — API Go qui expose le chat en streaming SSE et route vers le fournisseur d'inférence.
+- `frontend/` — SvelteKit app (TypeScript, Tailwind 4, Bun), targeting Cloudflare Workers;
+- `backend/` — Go API exposing chat over SSE streaming and routing to the inference provider.
 
-Les conversations restent dans le `localStorage` du navigateur : pas de base de données ni de comptes en v1.
+Conversations stay in the browser's `localStorage`: no database or accounts in v1.
 
-## Prérequis
+## Prerequisites
 
 - [Bun](https://bun.sh) 1.4+
-- Go 1.27 (backend, nom de module `github.com/GautierP/web/backend`)
+- Go 1.27 (backend, module name `github.com/GautierP/web/backend`)
 
-## Lancer en dev
+## Running locally
 
-Backend (à la racine du service, port 8080 par défaut) :
+Backend (from the service root, port 8080 by default):
 
 ```sh
 cd backend
-INFERENCE_PROVIDER=fake go run .        # mode test : stream simulé, aucune vraie génération
+INFERENCE_PROVIDER=fake go run .        # test mode: simulated stream, no real generation
 ```
 
-Frontend (Bun) :
+Frontend (Bun):
 
 ```sh
 cd frontend
@@ -31,47 +31,47 @@ bun install
 bun run dev   # http://localhost:5173
 ```
 
-Le CORS du backend accepte par défaut `http://localhost:5173`.
+The backend's CORS allows `http://localhost:5173` by default.
 
-## Vérifications
+## Checks
 
 ```sh
 cd backend && go test ./... && go vet ./... && go build ./...
 cd frontend && bun run check && bun run lint && bun run test && bun run build
 ```
 
-## Variables d'environnement
+## Environment variables
 
-Backend (voir `backend/.env.example`) :
+Backend (see `backend/.env.example`):
 
-| Variable | Défaut | Rôle |
+| Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORT` | `8080` | Port d'écoute |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Origines autorisées, séparées par des virgules |
-| `INFERENCE_PROVIDER` | vide | `fake` pour le mode test ; vide = erreur explicite « non configuré » |
-| `RUNPOD_API_KEY` | vide | Secret, jamais exposé au client ni dans les logs |
-| `MAX_BODY_BYTES` | 1 Mo | Taille maximale du corps JSON |
-| `MAX_MESSAGES` | 64 | Messages max par requête |
-| `MAX_MESSAGE_CHARS` | 8000 | Caractères max par message |
-| `MAX_TOKENS` | 512 | Bornes de `max_tokens` |
-| `REQUEST_TIMEOUT_SECONDS` | 120 | Durée max d'une génération |
-| `RATE_LIMIT_BURST` / `RATE_LIMIT_PER_SECOND` | 20 / 0.5 | Rate limiting mémoire par IP |
+| `PORT` | `8080` | Listening port |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Allowed origins, comma-separated |
+| `INFERENCE_PROVIDER` | empty | `fake` for test mode; empty = explicit "not configured" error |
+| `RUNPOD_API_KEY` | empty | Secret, never exposed to the client or in logs |
+| `MAX_BODY_BYTES` | 1 MB | Maximum JSON body size |
+| `MAX_MESSAGES` | 64 | Maximum messages per request |
+| `MAX_MESSAGE_CHARS` | 8000 | Maximum characters per message |
+| `MAX_TOKENS` | 512 | Bounds for `max_tokens` |
+| `REQUEST_TIMEOUT_SECONDS` | 120 | Maximum duration of a generation |
+| `RATE_LIMIT_BURST` / `RATE_LIMIT_PER_SECOND` | 20 / 0.5 | In-memory per-IP rate limiting |
 
-Frontend (voir `frontend/.env.example`) :
+Frontend (see `frontend/.env.example`):
 
-| Variable | Défaut | Rôle |
+| Variable | Default | Purpose |
 | --- | --- | --- |
-| `PUBLIC_API_BASE_URL` | `http://localhost:8080` | URL de l'API Go |
+| `PUBLIC_API_BASE_URL` | `http://localhost:8080` | URL of the Go API |
 
-## Modèles
+## Models
 
-La liste vient de `GET /api/models` (`minillm-40m`, `minillm-70m`, `minillm-150m`). Les tokenizers et contextes diffèrent (32k/1024, 16k/512, 32k/512) : le modèle utilisé est mémorisé par conversation et changé au début de chaque génération, pas au milieu.
+The list comes from `GET /api/models` (`petal-1-150m`, displayed as `Petal 1 150M`). It uses a 32k tokenizer with a 512-token context; the model is remembered per conversation and can only change at the start of a generation, not mid-generation.
 
-**⚠️ Disponibilité provisoire :** les trois modèles sont marqués `available: true` pour le développement local. Aucun endpoint d'inférence RunPod n'est branché : sans `INFERENCE_PROVIDER=fake`, le backend renvoie un événement SSE `error` (`not_configured`) et l'interface l'affiche proprement. La liste des informations RunPod manquantes figure en bas de ce README.
+**⚠️ Temporary availability:** the model is marked `available: true` for local development. No RunPod inference endpoint is connected: without `INFERENCE_PROVIDER=fake`, the backend returns an `error` SSE event (`not_configured`) and the UI displays it cleanly. The missing RunPod information is listed at the bottom of this README.
 
-## Contrat du streaming (`POST /api/chat`)
+## Streaming contract (`POST /api/chat`)
 
-Format SSE, un seul flux :
+SSE format, a single stream:
 
 ```text
 event: start
@@ -84,23 +84,23 @@ event: done
 data: {"finishReason":"stop"}
 ```
 
-ou, en cas de problème :
+or, on failure:
 
 ```text
 event: error
 data: {"code":"not_configured","message":"..."}
 ```
 
-Codes d'erreur possibles : `not_configured`, `generation_failed`, `invalid_request`, `invalid_messages`, `unknown_model`, `rate_limited` (HTTP 429). Le corps de la requête : `{ "model": "minillm-150m", "messages": [{"role":"user","content":"..."}], "max_tokens": 512, "temperature": 0.7 }` — les rôles acceptés sont `user` et `assistant`, tout le reste est rejeté.
+Possible error codes: `not_configured`, `generation_failed`, `invalid_request`, `invalid_messages`, `unknown_model`, `rate_limited` (HTTP 429). The request body: `{ "model": "petal-1-150m", "messages": [{"role":"user","content":"..."}], "max_tokens": 512, "temperature": 0.7 }` — accepted roles are `user` and `assistant`; everything else is rejected.
 
-## Limitations connues
+## Known limitations
 
-- Aucune génération réelle : l'adaptateur d'inférence (RunPod) reste à brancher.
-- Rate limiter en mémoire : ne protège pas plusieurs instances.
-- Les conversations sont locales au navigateur (peuvent être effacées par l'utilisateur) et ne sont pas chiffrées.
-- Le texte envoyé n'est stocké que côté client ; le backend ne conserve aucune conversation.
-- Le renforcement anti-abus public (Turnstile, quotas) est à traiter avant une ouverture publique.
+- No real generation yet: the inference adapter (RunPod) still needs to be wired up.
+- In-memory rate limiter: does not protect multiple instances.
+- Conversations are local to the browser (can be cleared by the user) and are not encrypted.
+- Sent text is stored client-side only; the backend keeps no conversations.
+- Public abuse protection (Turnstile, quotas) must be addressed before opening this up publicly.
 
-## À configurer pour brancher l'inférence réelle
+## Configuring real inference
 
-Informations nécessaires (non disponibles aujourd'hui) : protocole du worker RunPod (endpoint, auth, format des requêtes/réponses), mécanisme de streaming réel, paramètres acceptés par le moteur, mode d'annulation côté fournisseur, topologie (un endpoint multi-modèles ou trois endpoints). L'interface Go `internal/inference.InferenceProvider` est prête à recevoir l'adaptateur.
+Information needed (not available today): RunPod worker protocol (endpoint, auth, request/response format), actual streaming mechanism, engine parameters, provider-side cancellation, endpoint topology. The Go interface `internal/inference.InferenceProvider` is ready to receive the adapter.
