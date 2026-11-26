@@ -1,6 +1,6 @@
 export type ThemeMode = 'light' | 'dark' | 'system';
 
-const STORAGE_KEY = 'miniweb:theme';
+const STORAGE_KEY = 'petal:theme';
 
 const mediaQuery = globalThis.matchMedia?.('(prefers-color-scheme: dark)') ?? null;
 

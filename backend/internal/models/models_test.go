@@ -3,14 +3,14 @@ package models
 import "testing"
 
 func TestGet(t *testing.T) {
-	model, ok := Get("minillm-70m")
+	model, ok := Get("petal-1-150m")
 	if !ok {
-		t.Fatal("minillm-70m not found")
+		t.Fatal("petal-1-150m not found")
 	}
-	if model.Name != "MiniLLM-70M" || model.Parameters != "70M" || model.ContextTokens != 512 {
+	if model.Name != "Petal 1 150M" || model.Parameters != "150M" || model.ContextTokens != 512 {
 		t.Fatalf("model = %+v", model)
 	}
-	if _, ok := Get("minillm-1000m"); ok {
+	if _, ok := Get("petal-1000m"); ok {
 		t.Fatal("unknown model resolved")
 	}
 }

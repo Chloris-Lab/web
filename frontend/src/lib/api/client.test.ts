@@ -41,18 +41,11 @@ describe('fetchModels', () => {
 				JSON.stringify({
 					models: [
 						{
-							id: 'minillm-40m',
-							name: 'MiniLLM-40M',
-							parameters: '40M',
-							contextTokens: 1024,
-							available: true
-						},
-						{
-							id: 'minillm-70m',
-							name: 'MiniLLM-70M',
-							parameters: '70M',
+							id: 'petal-1-150m',
+							name: 'Petal 1 150M',
+							parameters: '150M',
 							contextTokens: 512,
-							available: false
+							available: true
 						}
 					]
 				}),
@@ -60,9 +53,9 @@ describe('fetchModels', () => {
 			)
 		);
 		const models = await fetchModels();
-		expect(models).toHaveLength(2);
-		expect(models[0].name).toBe('MiniLLM-40M');
-		expect(models[1].available).toBe(false);
+		expect(models).toHaveLength(1);
+		expect(models[0].name).toBe('Petal 1 150M');
+		expect(models[0].available).toBe(true);
 	});
 
 	it('throws a network ApiError on failure', async () => {
@@ -92,7 +85,7 @@ describe('streamChat', () => {
 		const deltas: string[] = [];
 		let requestId = '';
 		const outcome = await streamChat(
-			{ model: 'minillm-40m', messages: [{ role: 'user', content: 'salut' }] },
+			{ model: 'petal-1-150m', messages: [{ role: 'user', content: 'salut' }] },
 			{ onStart: (id) => (requestId = id), onDelta: (text) => deltas.push(text) }
 		);
 		expect(outcome).toBe('done');

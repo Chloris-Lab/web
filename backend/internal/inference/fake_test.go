@@ -11,7 +11,7 @@ import (
 func collect(t *testing.T, stream func(context.Context, Request, func(string) error) error) []string {
 	t.Helper()
 	var tokens []string
-	err := stream(context.Background(), Request{Model: "minillm-40m", Messages: []Message{{Role: "user", Content: "salut"}}}, func(text string) error {
+	err := stream(context.Background(), Request{Model: "petal-1-150m", Messages: []Message{{Role: "user", Content: "salut"}}}, func(text string) error {
 		tokens = append(tokens, text)
 		return nil
 	})
@@ -31,7 +31,7 @@ func TestFakeStreamsTokens(t *testing.T) {
 func TestFakeStreamContentIncludesModel(t *testing.T) {
 	tokens := collect(t, Fake{Delay: time.Millisecond}.Stream)
 	joined := strings.Join(tokens, "")
-	if !strings.Contains(joined, "minillm-40m") {
+	if !strings.Contains(joined, "petal-1-150m") {
 		t.Fatalf("model id missing from output: %q", joined)
 	}
 }

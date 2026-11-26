@@ -24,9 +24,9 @@ describe('MemoryBackend', () => {
 
 describe('createConversation / createMessage', () => {
 	it('creates a conversation with stable shape', () => {
-		const conversation = createConversation('minillm-40m');
+		const conversation = createConversation('petal-1-150m');
 		expect(conversation.title).toBe('New chat');
-		expect(conversation.modelId).toBe('minillm-40m');
+		expect(conversation.modelId).toBe('petal-1-150m');
 		expect(conversation.messages).toEqual([]);
 		expect(typeof conversation.id).toBe('string');
 		expect(conversation.createdAt).toBeGreaterThan(0);
@@ -61,7 +61,7 @@ describe('save / load round trip', () => {
 			title: 'Titre',
 			createdAt: 1000,
 			updatedAt: 2000,
-			modelId: 'minillm-70m',
+			modelId: 'petal-1-150m',
 			messages: [
 				{ id: 'm1', role: 'user', content: 'salut', createdAt: 1100, status: 'complete' },
 				{
@@ -70,7 +70,7 @@ describe('save / load round trip', () => {
 					content: 'bonjour',
 					createdAt: 1200,
 					status: 'aborted',
-					modelId: 'minillm-70m'
+					modelId: 'petal-1-150m'
 				}
 			]
 		};
@@ -84,8 +84,8 @@ describe('save / load round trip', () => {
 describe('corrupted storage', () => {
 	it('returns an empty list with corrupted flag on invalid JSON', () => {
 		const backend = new MemoryBackend();
-		backend.set('miniweb:schema-version', String(SCHEMA_VERSION));
-		backend.set('miniweb:conversations', '{not-json');
+		backend.set('petal:schema-version', String(SCHEMA_VERSION));
+		backend.set('petal:conversations', '{not-json');
 		const result = loadConversations(backend);
 		expect(result.corrupted).toBe(true);
 		expect(result.conversations).toEqual([]);
@@ -93,19 +93,19 @@ describe('corrupted storage', () => {
 
 	it('returns empty list when the payload is not an array', () => {
 		const backend = new MemoryBackend();
-		backend.set('miniweb:schema-version', String(SCHEMA_VERSION));
-		backend.set('miniweb:conversations', '{"weird": true}');
+		backend.set('petal:schema-version', String(SCHEMA_VERSION));
+		backend.set('petal:conversations', '{"weird": true}');
 		const result = loadConversations(backend);
 		expect(result.conversations).toEqual([]);
 	});
 
 	it('filters out malformed entries instead of crashing', () => {
 		const backend = new MemoryBackend();
-		backend.set('miniweb:schema-version', String(SCHEMA_VERSION));
+		backend.set('petal:schema-version', String(SCHEMA_VERSION));
 		backend.set(
-			'miniweb:conversations',
+			'petal:conversations',
 			JSON.stringify([
-				{ id: 'ok', title: 'T', createdAt: 1, updatedAt: 2, modelId: 'minillm-40m', messages: [] },
+				{ id: 'ok', title: 'T', createdAt: 1, updatedAt: 2, modelId: 'petal-1-150m', messages: [] },
 				{ broken: true },
 				'string item',
 				{ id: 'no-model', title: 'T', createdAt: 1 }
@@ -118,13 +118,13 @@ describe('corrupted storage', () => {
 
 	it('assigns defaults when fields are missing', () => {
 		const backend = new MemoryBackend();
-		backend.set('miniweb:schema-version', String(SCHEMA_VERSION));
+		backend.set('petal:schema-version', String(SCHEMA_VERSION));
 		backend.set(
-			'miniweb:conversations',
+			'petal:conversations',
 			JSON.stringify([
 				{
 					id: 'c',
-					modelId: 'minillm-40m',
+					modelId: 'petal-1-150m',
 					messages: [{ role: 'user', content: 'a', createdAt: 5 }]
 				}
 			])
@@ -144,7 +144,7 @@ describe('migrations', () => {
 				title: 'Ancienne',
 				createdAt: 10,
 				updatedAt: 20,
-				modelId: 'minillm-40m',
+				modelId: 'petal-1-150m',
 				messages: [
 					{ role: 'user', content: 'question', createdAt: 11 },
 					{ role: 'assistant', content: 'réponse', createdAt: 12 }
@@ -159,7 +159,7 @@ describe('migrations', () => {
 
 	it('keeps v1 payloads untouched', () => {
 		const payload = [
-			{ id: 'c1', title: 'T', createdAt: 1, updatedAt: 1, modelId: 'minillm-40m', messages: [] }
+			{ id: 'c1', title: 'T', createdAt: 1, updatedAt: 1, modelId: 'petal-1-150m', messages: [] }
 		];
 		expect(migrate(payload, SCHEMA_VERSION)).toEqual(payload);
 	});
@@ -167,7 +167,7 @@ describe('migrations', () => {
 	it('supports the wrapped legacy format with a conversations key', () => {
 		const wrapped = {
 			conversations: [
-				{ id: 'c1', title: 'T', createdAt: 1, updatedAt: 1, modelId: 'minillm-40m', messages: [] }
+				{ id: 'c1', title: 'T', createdAt: 1, updatedAt: 1, modelId: 'petal-1-150m', messages: [] }
 			]
 		};
 		expect(migrate(wrapped, SCHEMA_VERSION)).toEqual(wrapped.conversations);

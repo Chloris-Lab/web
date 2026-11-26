@@ -57,7 +57,7 @@ export function renderMarkdown(source: string): string {
 
 function isSafeHref(href: string): boolean {
 	try {
-		const url = new URL(href, 'https://miniweb.invalid');
+		const url = new URL(href, 'https://petal.invalid');
 		return SAFE_LINK_PROTOCOLS.has(url.protocol);
 	} catch {
 		return false;

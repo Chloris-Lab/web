@@ -3,12 +3,12 @@ import { ApiError, type ChatParams, type ModelInfo, type StreamOutcome } from '.
 
 const DEFAULT_BASE_URL = 'http://localhost:8080';
 
-type ApiBaseCarrier = { __MINIWEB_API_BASE__?: string };
+type ApiBaseCarrier = { __PETAL_API_BASE__?: string };
 
 export function apiBaseUrl(): string {
 	const fromEnv = (import.meta.env.PUBLIC_API_BASE_URL as string | undefined)?.trim();
 	if (fromEnv) return fromEnv.replace(/\/$/, '');
-	const injected = (globalThis as ApiBaseCarrier).__MINIWEB_API_BASE__;
+	const injected = (globalThis as ApiBaseCarrier).__PETAL_API_BASE__;
 	if (typeof injected === 'string' && injected.length > 0) return injected.replace(/\/$/, '');
 	return DEFAULT_BASE_URL;
 }

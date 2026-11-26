@@ -84,7 +84,7 @@ function isQuotaError(error: unknown): boolean {
 export function openStorage(): KeyValueBackend {
 	try {
 		const backend = new LocalStorageBackend();
-		const probe = '__miniweb_probe__';
+		const probe = '__petal_probe__';
 		backend.set(probe, '1');
 		backend.remove(probe);
 		return backend;

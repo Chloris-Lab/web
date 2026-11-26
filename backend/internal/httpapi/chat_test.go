@@ -182,7 +182,7 @@ func TestChatStreamsSSE(t *testing.T) {
 	provider := &stubProvider{tokens: []string{"Bonjour", " ", "le", " monde", " !"}}
 	server := newTestServer(t, provider)
 
-	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload("minillm-40m")))
+	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload("petal-1-150m")))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -227,7 +227,7 @@ func TestChatStreamsSSE(t *testing.T) {
 
 func TestChatNotConfiguredEmitsError(t *testing.T) {
 	server := newTestServer(t, inference.Unconfigured{})
-	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload("minillm-40m")))
+	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload("petal-1-150m")))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -251,7 +251,7 @@ func TestChatMidStreamErrorIsSanitized(t *testing.T) {
 		errAfter: 1,
 	}
 	server := newTestServer(t, provider)
-	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload("minillm-40m")))
+	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload("petal-1-150m")))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -295,11 +295,11 @@ func TestChatValidation(t *testing.T) {
 	cases := map[string]string{
 		"empty body":        "",
 		"malformed json":    "{not json",
-		"unknown field":     `{"model":"minillm-40m","messages":[{"role":"user","content":"a"}],"foo":"bar"}`,
-		"empty messages":    `{"model":"minillm-40m","messages":[]}`,
-		"invalid role":      `{"model":"minillm-40m","messages":[{"role":"system","content":"pirate"}]}`,
-		"empty content":     `{"model":"minillm-40m","messages":[{"role":"user","content":""}]}`,
-		"message too long":  `{"model":"minillm-40m","messages":[{"role":"user","content":"` + strings.Repeat("a", 201) + `"}]}`,
+		"unknown field":     `{"model":"petal-1-150m","messages":[{"role":"user","content":"a"}],"foo":"bar"}`,
+		"empty messages":    `{"model":"petal-1-150m","messages":[]}`,
+		"invalid role":      `{"model":"petal-1-150m","messages":[{"role":"system","content":"pirate"}]}`,
+		"empty content":     `{"model":"petal-1-150m","messages":[{"role":"user","content":""}]}`,
+		"message too long":  `{"model":"petal-1-150m","messages":[{"role":"user","content":"` + strings.Repeat("a", 201) + `"}]}`,
 		"too many messages": messagesOverflow(),
 	}
 	for name, payload := range cases {
@@ -317,7 +317,7 @@ func TestChatValidation(t *testing.T) {
 func TestChatContextOverflowRejected(t *testing.T) {
 	server := newTestServer(t, &stubProvider{})
 	long := strings.Repeat("a", 5000)
-	payload := `{"model":"minillm-70m","messages":[{"role":"user","content":"` + long + `"}]}`
+	payload := `{"model":"petal-1-150m","messages":[{"role":"user","content":"` + long + `"}]}`
 	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(payload))
 	if err != nil {
 		t.Fatal(err)
@@ -334,7 +334,7 @@ func TestChatBodyTooLarge(t *testing.T) {
 	server := httptest.NewServer(New(cfg, &stubProvider{}, nil).Handler())
 	defer server.Close()
 
-	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload(strings.Repeat("minillm-40m", 100))))
+	resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload(strings.Repeat("petal-1-150m", 100))))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -352,7 +352,7 @@ func TestChatRateLimited(t *testing.T) {
 	defer server.Close()
 
 	send := func() int {
-		resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload("minillm-40m")))
+		resp, err := http.Post(server.URL+"/api/chat", "application/json", strings.NewReader(validPayload("petal-1-150m")))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -372,7 +372,7 @@ func TestChatClientDisconnectCancels(t *testing.T) {
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, server.URL+"/api/chat", strings.NewReader(validPayload("minillm-40m")))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, server.URL+"/api/chat", strings.NewReader(validPayload("petal-1-150m")))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -441,7 +441,7 @@ func TestCORSDisallowedOrigin(t *testing.T) {
 }
 
 func messagesOverflow() string {
-	return `{"model":"minillm-40m","messages":[` + strings.Repeat(`{"role":"user","content":"a"},`, 11) + `{"role":"user","content":"b"}]}`
+	return `{"model":"petal-1-150m","messages":[` + strings.Repeat(`{"role":"user","content":"a"},`, 11) + `{"role":"user","content":"b"}]}`
 }
 
 func jsonDecode(r io.Reader, v any) error {

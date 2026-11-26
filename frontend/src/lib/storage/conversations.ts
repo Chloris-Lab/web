@@ -2,8 +2,8 @@ import type { StoredConversation, StoredMessage } from './types';
 import { StorageUnavailableError, type KeyValueBackend } from './backend';
 
 export const SCHEMA_VERSION = 1;
-const STORE_KEY = 'miniweb:conversations';
-const VERSION_KEY = 'miniweb:schema-version';
+const STORE_KEY = 'petal:conversations';
+const VERSION_KEY = 'petal:schema-version';
 
 export interface LoadResult {
 	conversations: StoredConversation[];

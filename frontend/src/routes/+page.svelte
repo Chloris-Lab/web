@@ -33,7 +33,7 @@
 		if (detail.model?.key) selectModel(detail.model.key);
 		let target = activeConversation();
 		if (!target) {
-			target = createNewConversation(detail.model?.key ?? pickModelId() ?? 'minillm-150m');
+			target = createNewConversation(detail.model?.key ?? pickModelId() ?? 'petal-1-150m');
 			selectConversation(target.id);
 		}
 		sendMessage(target, text);
