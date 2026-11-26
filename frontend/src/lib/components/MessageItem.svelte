@@ -25,7 +25,7 @@
 	const isAborted = $derived(message.status === 'aborted');
 	const isStreaming = $derived(streaming && message.status === undefined);
 	const modelName = $derived(
-		resolveModel(message.modelId ?? conversation.modelId)?.name ?? 'Mini-LLM'
+		resolveModel(message.modelId ?? conversation.modelId)?.name ?? 'Petal'
 	);
 
 	$effect(() => {

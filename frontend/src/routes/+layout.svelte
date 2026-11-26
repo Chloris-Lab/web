@@ -18,7 +18,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>Mini Web — chat Mini-LLM</title>
+	<title>Petal Web</title>
 </svelte:head>
 
 <Sidebar.Provider class="relative h-dvh overflow-hidden bg-bg">

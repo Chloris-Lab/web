@@ -78,7 +78,7 @@
 				>
 					<span class="h-6 w-6 rounded-full bg-gradient-to-br from-white/80 to-white/30"></span>
 				</span>
-				<h1 class="text-3xl font-semibold tracking-tight text-ink">Mini</h1>
+				<h1 class="text-3xl font-semibold tracking-tight text-ink">Petal</h1>
 			</div>
 			<PromptBar
 				placeholder="Ask anything…"

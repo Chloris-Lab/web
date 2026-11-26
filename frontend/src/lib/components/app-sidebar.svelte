@@ -25,7 +25,7 @@
 				class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-[12px] font-bold text-white shadow-sm"
 				aria-hidden="true">M</span
 			>
-			<span class="text-[14px] font-semibold tracking-tight text-ink">Mini Web</span>
+			<span class="text-[14px] font-semibold tracking-tight text-ink">Petal Web</span>
 			<button
 				type="button"
 				class="ml-auto rounded-md p-1.5 text-ink-soft hover:bg-surface-2 md:hidden"
