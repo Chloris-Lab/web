@@ -141,7 +141,7 @@ void main() {
     q.y += centerShift;
     d = 0.1 + 0.2 * abs(sdPyramidUpInv(q));
     z -= d;
-    o += (sin((p.y + z) * cf + vec4(0.0, 1.0, 2.0, 3.0)) + 1.0) / d;
+    o += vec4(1.0, 0.85, 0.0, 1.0) * ((sin((p.y + z) * cf) + 1.0) / d);
   }
   o = tanh4(o * o * (uGlow * uBloom) / 1e5);
   vec3 col = o.rgb;

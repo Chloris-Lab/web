@@ -123,7 +123,7 @@
 		{#if isUser}
 			<div class="flex justify-end">
 				<div
-					class="max-w-[85%] rounded-2xl rounded-br-md bg-accent px-4 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap text-white"
+					class="max-w-[85%] rounded-2xl rounded-br-md bg-accent px-4 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap text-ink"
 				>
 					{message.content}
 				</div>
