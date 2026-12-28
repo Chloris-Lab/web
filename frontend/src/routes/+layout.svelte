@@ -18,7 +18,6 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href="/favicon.png" />
 	<title>Petal Web</title>
 </svelte:head>
 
