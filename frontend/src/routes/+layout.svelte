@@ -6,11 +6,9 @@
 	import AppSidebar from '#lib/components/app-sidebar.svelte';
 	import SidebarToggle from '#lib/components/sidebar-toggle.svelte';
 	import { initConversations } from '#lib/stores/conversations.svelte';
-	import { initSettings } from '#lib/stores/settings.svelte';
 	import { loadModels } from '#lib/stores/models.svelte';
 	import type { LayoutProps } from './$types';
 
-	initSettings();
 	initConversations();
 	loadModels();
 

@@ -100,7 +100,7 @@
 						{#if confirmingDeleteId === conversation.id}
 							<button
 								type="button"
-								class="rounded-md bg-danger px-1.5 py-1 text-[10px] font-medium text-white"
+								class="rounded-md bg-danger px-1.5 py-1 text-[10px] font-medium text-black"
 								onclick={() => requestDelete(conversation.id)}
 							>
 								Confirm

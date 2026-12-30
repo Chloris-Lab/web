@@ -458,7 +458,9 @@
 	>{/snippet}
 <div
 	bind:this={rootRef.current}
+	role="presentation"
 	class={`group relative mx-auto w-[min(var(--pb-w),100%)] text-[14px] leading-5.5 text-(--pb-ink) ${className ? ` ${className}` : ''}`}
+	onpointerdown={(e) => e.stopPropagation()}
 	style={css({
 		'--pb-bg': background,
 		'--pb-ink': color,
@@ -511,7 +513,7 @@
 				</div>{/if}
 		</div>{/if}
 	<div
-		class="relative isolate flex cursor-text flex-col gap-2 rounded-(--pb-radius) p-3 [background:var(--pb-bg)]"
+		class="relative isolate flex cursor-text flex-col gap-2 rounded-(--pb-radius) p-3 ring-1 ring-[color-mix(in_srgb,var(--pb-ink)_25%,transparent)] [background:var(--pb-bg)]"
 		role="presentation"
 		onpointerdown={(e) => {
 			if (e.target === e.currentTarget || e.target === inputRef.current) closeMenus();
@@ -538,7 +540,7 @@
 			bind:this={inputRef.current}
 			class="block w-full resize-none border-0 bg-transparent p-0 {hasMenus
 				? ''
-				: 'pl-2'} text-[14px] leading-5.5 wrap-anywhere text-inherit outline-none [font:inherit] placeholder:text-[color-mix(in_srgb,var(--pb-ink)_45%,transparent)] pointer-coarse:text-[16px]"
+				: 'pl-2'} text-[14px] leading-5.5 wrap-anywhere text-inherit outline-none [font:inherit] placeholder:text-[color-mix(in_srgb,var(--pb-ink)_60%,transparent)] pointer-coarse:text-[16px]"
 			rows={1}
 			value={draft}
 			{placeholder}
@@ -597,7 +599,7 @@
 			<span class="flex-auto"></span>
 			<button
 				type="button"
-				class="relative inline-grid h-7 w-7 flex-none cursor-pointer touch-manipulation place-items-center rounded-lg border-0 p-0 text-[color-mix(in_srgb,var(--pb-ink)_55%,var(--pb-bg))] outline-none select-none [-webkit-tap-highlight-color:transparent] [background:color-mix(in_srgb,var(--pb-ink)_12%,var(--pb-bg))] [font:inherit] [transition:background-color_200ms_ease,color_200ms_ease,transform_160ms_cubic-bezier(0.23,1,0.32,1)] disabled:cursor-default data-armed:text-(--pb-bg) data-armed:ring-1 data-armed:ring-[color-mix(in_srgb,var(--pb-ink)_25%,transparent)] data-armed:[background:var(--pb-ink)] data-pressed:transform-[scale(var(--pb-press))] motion-reduce:data-pressed:transform-none"
+				class="send-button relative inline-grid h-7 w-7 flex-none cursor-pointer touch-manipulation place-items-center rounded-lg border-0 p-0 text-[color-mix(in_srgb,var(--pb-ink)_75%,var(--pb-bg))] outline-none select-none [-webkit-tap-highlight-color:transparent] [background:color-mix(in_srgb,var(--pb-ink)_16%,var(--pb-bg))] [font:inherit] [transition:background-color_200ms_ease,color_200ms_ease,transform_160ms_cubic-bezier(0.23,1,0.32,1)] disabled:cursor-default data-armed:text-(--pb-bg) data-armed:ring-1 data-armed:ring-[color-mix(in_srgb,var(--pb-ink)_25%,transparent)] data-armed:[background:var(--pb-ink)] data-pressed:transform-[scale(var(--pb-press))] motion-reduce:data-pressed:transform-none"
 				disabled={!armed}
 				aria-label={busy ? 'Stop' : 'Send'}
 				data-armed={armed ? '' : undefined}
@@ -628,6 +630,10 @@
 </div>
 
 <style>
+	.send-button[data-armed]:hover {
+		background: #faf150;
+	}
+
 	@keyframes -global-prompt-bar-pop {
 		from {
 			opacity: 0;
