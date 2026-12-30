@@ -8,7 +8,7 @@
 
 <button
 	type="button"
-	class="fixed top-2 left-3 z-20 flex h-8 w-8 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+	class="fixed top-2 left-3 z-20 flex h-8 w-8 items-center justify-center rounded-md text-[#b3b3b3] transition-colors hover:bg-[#141414] hover:text-white focus-visible:ring-2 focus-visible:ring-petal focus-visible:outline-hidden"
 	aria-label={expanded ? 'Close sidebar' : 'Open sidebar'}
 	onclick={() => sidebar.toggle()}
 >

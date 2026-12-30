@@ -45,15 +45,15 @@
 </script>
 
 {#if conversations.length === 0}
-	<p class="px-2 py-4 text-[13px] text-ink-faint">No conversations yet.</p>
+	<p class="px-2 py-4 text-[13px] text-[#9c9c9c]">No conversations yet.</p>
 {:else}
 	<Sidebar.Menu>
 		{#each conversations as conversation (conversation.id)}
 			<Sidebar.MenuItem class="group/menu-item relative">
 				{#if renamingId === conversation.id}
-					<div class="flex items-center gap-1 rounded-lg bg-surface-2 px-2 py-1.5">
+					<div class="flex items-center gap-1 rounded-lg bg-[#141414] px-2 py-1.5">
 						<input
-							class="w-full min-w-0 rounded-md border border-line bg-surface px-2 py-1 text-[13px] text-ink outline-none focus:border-accent"
+							class="w-full min-w-0 rounded-md border border-[#262626] bg-[#0a0a0a] px-2 py-1 text-[13px] text-white outline-none focus:border-petal"
 							bind:value={draftTitle}
 							maxlength={80}
 							aria-label="New title"
@@ -66,7 +66,7 @@
 						/>
 						<button
 							type="button"
-							class="rounded p-1 text-ink-soft hover:text-ink"
+							class="rounded p-1 text-[#b3b3b3] hover:text-white"
 							aria-label="Confirm title"
 							onclick={() => commitRename(conversation.id)}
 						>
@@ -74,7 +74,7 @@
 						</button>
 						<button
 							type="button"
-							class="rounded p-1 text-ink-soft hover:text-ink"
+							class="rounded p-1 text-[#b3b3b3] hover:text-white"
 							aria-label="Cancel"
 							onclick={cancelRename}
 						>
@@ -84,7 +84,7 @@
 				{:else}
 					<Sidebar.MenuButton
 						isActive={conversation.id === conversationsStore.activeId}
-						class="data-active:bg-accent-soft data-active:text-ink"
+						class="data-active:bg-petal/15 data-active:text-white"
 						title={conversation.title}
 						onclick={() => {
 							selectConversation(conversation.id);
@@ -100,7 +100,7 @@
 						{#if confirmingDeleteId === conversation.id}
 							<button
 								type="button"
-								class="rounded-md bg-danger px-1.5 py-1 text-[10px] font-medium text-black"
+								class="rounded-md bg-petal px-1.5 py-1 text-[10px] font-medium text-black"
 								onclick={() => requestDelete(conversation.id)}
 							>
 								Confirm
@@ -108,7 +108,7 @@
 						{:else}
 							<button
 								type="button"
-								class="rounded-full p-1 text-ink-faint transition-colors hover:bg-surface-2 hover:text-ink"
+								class="rounded-full p-1 text-[#9c9c9c] transition-colors hover:bg-[#141414] hover:text-white"
 								aria-label="Rename conversation"
 								onclick={() => startRename(conversation.id, conversation.title)}
 							>
@@ -116,7 +116,7 @@
 							</button>
 							<button
 								type="button"
-								class="rounded-full p-1 text-ink-faint transition-colors hover:bg-danger-soft hover:text-danger"
+								class="rounded-full p-1 text-[#9c9c9c] transition-colors hover:bg-petal/10 hover:text-petal"
 								aria-label="Delete conversation"
 								onclick={() => requestDelete(conversation.id)}
 							>

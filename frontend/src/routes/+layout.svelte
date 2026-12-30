@@ -19,7 +19,7 @@
 	<title>Petal Web</title>
 </svelte:head>
 
-<Sidebar.Provider class="relative h-dvh overflow-hidden bg-bg">
+<Sidebar.Provider class="relative h-dvh overflow-hidden bg-black">
 	<AppSidebar />
 	<SidebarToggle />
 	<main class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">

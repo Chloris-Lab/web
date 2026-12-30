@@ -52,9 +52,9 @@
 			placeholder="Ask anything…"
 			{models}
 			defaultModel={modelsStore.selectedId}
-			background="var(--surface)"
-			color="var(--ink)"
-			menuBackground="var(--surface-2)"
+			background="#0a0a0a"
+			color="#ffffff"
+			menuBackground="#141414"
 			width={900}
 			maxRows={5}
 			busy={generating}
@@ -87,7 +87,7 @@
 					aria-hidden="true"
 				/>
 				<h1
-					class="relative font-display text-3xl font-semibold tracking-tight text-ink [text-shadow:0_2px_18px_rgba(0,0,0,0.95),0_0_4px_rgba(0,0,0,0.9)]"
+					class="relative font-display text-3xl font-semibold tracking-tight text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.95),0_0_4px_rgba(0,0,0,0.9)]"
 				>
 					Petal
 				</h1>
@@ -96,9 +96,9 @@
 				placeholder="Ask anything…"
 				{models}
 				defaultModel={modelsStore.selectedId}
-				background="var(--surface)"
-				color="var(--ink)"
-				menuBackground="var(--surface-2)"
+				background="#0a0a0a"
+				color="#ffffff"
+				menuBackground="#141414"
 				width={900}
 				maxRows={5}
 				busy={generating}

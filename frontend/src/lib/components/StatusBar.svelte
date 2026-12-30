@@ -18,7 +18,7 @@
 	{#if modelsStore.status === 'error'}
 		<button
 			type="button"
-			class="flex items-center gap-2 rounded-lg border border-dashed border-danger/40 bg-danger-soft px-2.5 py-2 text-left text-[12px] text-[#FAF150] hover:brightness-95"
+			class="flex items-center gap-2 rounded-lg border border-dashed border-petal/40 bg-petal/10 px-2.5 py-2 text-left text-[12px] text-petal hover:brightness-95"
 			onclick={() => loadModels()}
 		>
 			<AlertTriangle size={14} class="shrink-0" />
@@ -27,7 +27,7 @@
 		</button>
 	{/if}
 	{#if warning}
-		<p class="rounded-lg bg-surface-2 px-2.5 py-2 text-[12px] leading-snug text-accent">
+		<p class="rounded-lg bg-[#141414] px-2.5 py-2 text-[12px] leading-snug text-petal">
 			{warning}
 		</p>
 	{/if}

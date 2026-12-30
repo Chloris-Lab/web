@@ -10,7 +10,7 @@
 		aria-hidden="true"
 	/>
 	<span class="min-w-0 flex-1">
-		<span class="block truncate font-display text-[16px] font-semibold text-ink">Petal</span>
-		<span class="block truncate text-[11px] text-ink-faint">Local workspace</span>
+		<span class="block truncate font-display text-[16px] font-semibold text-white">Petal</span>
+		<span class="block truncate text-[11px] text-[#9c9c9c]">Local workspace</span>
 	</span>
 </div>

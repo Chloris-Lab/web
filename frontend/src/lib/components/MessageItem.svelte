@@ -123,28 +123,28 @@
 		{#if isUser}
 			<div class="flex justify-end">
 				<div
-					class="max-w-[85%] rounded-2xl rounded-br-md bg-accent px-4 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap text-black"
+					class="max-w-[85%] rounded-2xl rounded-br-md bg-petal px-4 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap text-black"
 				>
 					{message.content}
 				</div>
 			</div>
 		{:else if isError}
-			<div class="max-w-3xl rounded-xl border border-danger/30 bg-danger-soft px-4 py-3">
+			<div class="max-w-3xl rounded-xl border border-petal/30 bg-petal/10 px-4 py-3">
 				<div class="flex items-start gap-2.5">
-					<AlertTriangle size={16} class="mt-0.5 shrink-0 text-danger" />
+					<AlertTriangle size={16} class="mt-0.5 shrink-0 text-petal" />
 					<div class="min-w-0 flex-1">
 						{#if message.content}
-							<p class="text-[13px] leading-relaxed whitespace-pre-wrap text-danger">
+							<p class="text-[13px] leading-relaxed whitespace-pre-wrap text-petal">
 								{message.content}
 							</p>
 						{:else}
-							<p class="text-[13px] font-medium text-danger">
+							<p class="text-[13px] font-medium text-petal">
 								{friendlyMessage(message.errorCode ?? 'generation_failed', 'Generation failed.')}
 							</p>
 						{/if}
 						<button
 							type="button"
-							class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-danger px-2.5 py-1.5 text-[12px] font-medium text-black hover:opacity-90"
+							class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-petal px-2.5 py-1.5 text-[12px] font-medium text-black hover:opacity-90"
 							onclick={() => retryLastGeneration(conversation)}
 						>
 							<RotateCcw size={13} />
@@ -157,19 +157,17 @@
 			<div class="relative">
 				<div class="flex items-baseline gap-2">
 					<span
-						class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent-soft text-[10px] font-bold text-accent-strong"
+						class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-petal/15 text-[10px] font-bold text-petal"
 						aria-hidden="true">{modelName.slice(0, 2).toUpperCase()}</span
 					>
-					<span class="text-[12px] font-medium text-ink-faint">{modelName}</span>
+					<span class="text-[12px] font-medium text-[#9c9c9c]">{modelName}</span>
 					{#if isStreaming}
-						<span
-							class="inline-block h-3.5 w-0.5 animate-pulse rounded bg-accent"
-							aria-hidden="true"
+						<span class="inline-block h-3.5 w-0.5 animate-pulse rounded bg-petal" aria-hidden="true"
 						></span>
 					{/if}
 					{#if isAborted}
 						<span
-							class="inline-flex items-center gap-1 rounded-md bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-ink-faint"
+							class="inline-flex items-center gap-1 rounded-md bg-[#141414] px-1.5 py-0.5 text-[10px] font-medium text-[#9c9c9c]"
 						>
 							<Square size={9} />
 							Stopped
@@ -180,7 +178,7 @@
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
 					<div
 						bind:this={markdownBody}
-						class="prose prose-sm mt-1.5 ml-8 max-w-none wrap-break-word prose-a:text-accent-strong prose-code:before:hidden prose-code:after:hidden prose-pre:mt-3 prose-pre:bg-surface-2"
+						class="prose prose-sm mt-1.5 ml-8 max-w-none wrap-break-word prose-a:text-petal prose-code:before:hidden prose-code:after:hidden prose-pre:mt-3 prose-pre:bg-[#141414]"
 						onclick={onMarkdownClick}
 						onkeydown={(event) => {
 							if (event.key === 'Enter' || event.key === ' ') {
@@ -192,18 +190,18 @@
 						{@html rendered}
 					</div>
 				{:else if isStreaming}
-					<p class="mt-1 ml-8 text-[13px] text-ink-faint">
+					<p class="mt-1 ml-8 text-[13px] text-[#9c9c9c]">
 						Generating<span class="dots">…</span>
 					</p>
 				{/if}
 				{#if !isStreaming && message.content}
 					<button
 						type="button"
-						class="absolute top-0 right-0 rounded-md p-1.5 text-ink-faint opacity-0 transition-opacity group-hover:opacity-100 hover:bg-surface-2 hover:text-ink"
+						class="absolute top-0 right-0 rounded-md p-1.5 text-[#9c9c9c] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[#141414] hover:text-white"
 						aria-label="Copy message"
 						onclick={copyAll}
 					>
-						{#if copied}<Check size={14} class="text-ok" />{:else}<Copy size={14} />{/if}
+						{#if copied}<Check size={14} class="text-petal" />{:else}<Copy size={14} />{/if}
 					</button>
 				{/if}
 			</div>

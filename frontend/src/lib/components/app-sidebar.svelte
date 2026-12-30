@@ -28,10 +28,11 @@
 				class="h-7 w-7 rounded-lg bg-black object-cover shadow-sm"
 				aria-hidden="true"
 			/>
-			<span class="font-display text-[17px] font-semibold tracking-tight text-ink">Petal Web</span>
+			<span class="font-display text-[17px] font-semibold tracking-tight text-white">Petal Web</span
+			>
 			<button
 				type="button"
-				class="ml-auto rounded-md p-1.5 text-ink-soft hover:bg-surface-2 md:hidden"
+				class="ml-auto rounded-md p-1.5 text-[#b3b3b3] hover:bg-[#141414] md:hidden"
 				aria-label="Close menu"
 				onclick={() => sidebar.setOpenMobile(false)}
 			>
@@ -40,7 +41,7 @@
 		</div>
 		<button
 			type="button"
-			class="new-chat-button flex h-9 w-full items-center justify-start gap-1.5 rounded-lg bg-neutral-800 px-3 text-[13px] font-medium text-ink transition-colors hover:bg-[#FAF150] hover:text-black active:scale-[0.98]"
+			class="new-chat-button flex h-9 w-full items-center justify-start gap-1.5 rounded-lg bg-neutral-800 px-3 text-[13px] font-medium text-white transition-colors hover:bg-petal hover:text-black active:scale-[0.98]"
 			onclick={startNewChat}
 		>
 			<SquarePen size={15} />
@@ -48,11 +49,11 @@
 		</button>
 	</Sidebar.Header>
 	<Sidebar.Content
-		class="[scrollbar-width:thin] overflow-y-auto px-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-track]:bg-transparent"
+		class="[scrollbar-width:thin] overflow-y-auto px-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-thumb]:bg-[#262626] [&::-webkit-scrollbar-track]:bg-transparent"
 	>
 		<Sidebar.Group>
 			<Sidebar.GroupLabel
-				class="pt-1 text-[11px] font-medium tracking-wider text-ink-faint uppercase"
+				class="pt-1 text-[11px] font-medium tracking-wider text-[#9c9c9c] uppercase"
 				>Conversations</Sidebar.GroupLabel
 			>
 			<Sidebar.GroupContent>
@@ -69,7 +70,7 @@
 
 <style>
 	.new-chat-button:hover {
-		background: #faf150;
+		background: var(--petal);
 		color: #000000;
 	}
 </style>

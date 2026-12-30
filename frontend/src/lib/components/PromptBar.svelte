@@ -631,7 +631,7 @@
 
 <style>
 	.send-button[data-armed]:hover {
-		background: #faf150;
+		background: var(--petal);
 	}
 
 	@keyframes -global-prompt-bar-pop {

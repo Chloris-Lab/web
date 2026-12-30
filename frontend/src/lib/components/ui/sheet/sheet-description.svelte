@@ -12,6 +12,6 @@
 <SheetPrimitive.Description
 	bind:ref
 	data-slot="sheet-description"
-	class={cn('text-sm text-muted-foreground', className)}
+	class={cn('text-sm text-[#b3b3b3]', className)}
 	{...restProps}
 />
