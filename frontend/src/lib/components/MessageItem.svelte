@@ -123,7 +123,7 @@
 		{#if isUser}
 			<div class="flex justify-end">
 				<div
-					class="max-w-[85%] rounded-2xl rounded-br-md bg-accent px-4 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap text-ink"
+					class="max-w-[85%] rounded-2xl rounded-br-md bg-accent px-4 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap text-black"
 				>
 					{message.content}
 				</div>
@@ -144,7 +144,7 @@
 						{/if}
 						<button
 							type="button"
-							class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-danger px-2.5 py-1.5 text-[12px] font-medium text-white hover:opacity-90"
+							class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-danger px-2.5 py-1.5 text-[12px] font-medium text-black hover:opacity-90"
 							onclick={() => retryLastGeneration(conversation)}
 						>
 							<RotateCcw size={13} />
@@ -180,7 +180,7 @@
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
 					<div
 						bind:this={markdownBody}
-						class="prose prose-sm mt-1.5 ml-8 max-w-none wrap-break-word prose-zinc dark:prose-invert prose-a:text-accent-strong prose-code:before:hidden prose-code:after:hidden prose-pre:mt-3 prose-pre:bg-surface-2"
+						class="prose prose-sm mt-1.5 ml-8 max-w-none wrap-break-word prose-a:text-accent-strong prose-code:before:hidden prose-code:after:hidden prose-pre:mt-3 prose-pre:bg-surface-2"
 						onclick={onMarkdownClick}
 						onkeydown={(event) => {
 							if (event.key === 'Enter' || event.key === ' ') {
