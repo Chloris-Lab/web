@@ -34,10 +34,10 @@
 		if (detail.model?.key) selectModel(detail.model.key);
 		let target = activeConversation();
 		if (!target) {
-			target = createNewConversation(detail.model?.key ?? pickModelId() ?? 'petal-1-150m');
-			selectConversation(target.id);
+			createNewConversation(detail.model?.key ?? pickModelId() ?? 'petal-1-150m');
+			target = activeConversation();
 		}
-		sendMessage(target, text);
+		if (target) sendMessage(target, text);
 	};
 
 	function onKeydown(event: KeyboardEvent): void {
