@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Plus, X } from '@lucide/svelte';
+	import { SquarePen, X } from '@lucide/svelte';
 	import logo from '#lib/assets/chloris.png';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import ConversationList from '#lib/components/ConversationList.svelte';
@@ -28,7 +28,7 @@
 				class="h-7 w-7 rounded-lg bg-black object-cover shadow-sm"
 				aria-hidden="true"
 			/>
-			<span class="font-display text-[14px] font-semibold tracking-tight text-ink">Petal Web</span>
+			<span class="font-display text-[17px] font-semibold tracking-tight text-ink">Petal Web</span>
 			<button
 				type="button"
 				class="ml-auto rounded-md p-1.5 text-ink-soft hover:bg-surface-2 md:hidden"
@@ -40,10 +40,10 @@
 		</div>
 		<button
 			type="button"
-			class="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-surface-2 px-3 text-[13px] font-medium text-ink transition-colors hover:bg-border active:scale-[0.98]"
+			class="new-chat-button flex h-9 w-full items-center justify-start gap-1.5 rounded-lg bg-neutral-800 px-3 text-[13px] font-medium text-ink transition-colors hover:bg-[#FAF150] hover:text-black active:scale-[0.98]"
 			onclick={startNewChat}
 		>
-			<Plus size={15} />
+			<SquarePen size={15} />
 			New chat
 		</button>
 	</Sidebar.Header>
@@ -66,3 +66,10 @@
 	</Sidebar.Footer>
 	<Sidebar.Rail />
 </Sidebar.Root>
+
+<style>
+	.new-chat-button:hover {
+		background: #faf150;
+		color: #000000;
+	}
+</style>
